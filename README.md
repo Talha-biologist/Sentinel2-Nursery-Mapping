@@ -1,48 +1,41 @@
-# Monitoring Forest Nurseries: A Remote Sensing Approach using Sentinel-2
+# Monitoring Forest Nurseries with Sentinel-2 Remote Sensing
 
 ![R](https://img.shields.io/badge/Language-R-blue?style=for-the-badge&logo=r)
 ![Sentinel-2](https://img.shields.io/badge/Data-Sentinel--2-success?style=for-the-badge&logo=satellite)
 ![Status](https://img.shields.io/badge/Status-Completed-orange?style=for-the-badge)
 
-> **Researcher:** Talha (BS Biological Sciences, UVAS)  
-> **Focus:** Remote Sensing | GIS | Ecological Modeling  
-> **Status:** Completed 
+> **Author:** Talha (B.S. Biological Sciences, UVAS Lahore; M.Sc. student, Goethe University Frankfurt)
+> **Focus:** remote sensing · GIS · ecological monitoring
 
-## 📌 Project Overview
-Forest nurseries are critical for large-scale afforestation but are difficult to monitor manually over vast areas. This project utilizes **Sentinel-2 (Level-2A)** satellite imagery to automate the mapping and health monitoring of the **Pattoki Forest Nursery** (Punjab, Pakistan).
+## Overview
+Forest nurseries supply large-scale afforestation programmes but are hard to monitor manually. This project uses **Sentinel-2 Level-2A** imagery to map and monitor the **Pattoki Forest Nursery** (Punjab, Pakistan): a **Random Forest** classifier separates nursery area from surrounding farmland, and spectral indices track vegetation health and seasonal phenology.
 
-Using **Machine Learning (Random Forest)** and spectral indices, we successfully distinguished nursery boundaries from surrounding agricultural land and tracked seasonal phenology.
+## Objectives
+1. **Mapping:** delineate the nursery extent from 10 m Sentinel-2 data.
+2. **Health monitoring:** assess vegetation condition with NDVI.
+3. **Phenology:** identify peak growth periods (spring and monsoon) from NDVI time series.
 
-## 🔍 Key Objectives
-1.  **Mapping:** Precise delineation of nursery extent using 10m resolution satellite data.
-2.  **Health Monitoring:** Using **NDVI** (Normalized Difference Vegetation Index) to assess vegetative health.
-3.  **Phenology Tracking:** Analyzing temporal spectral signatures to identify peak growth periods (Monsoon/Spring).
+## Methods
+- **Data:** Sentinel-2 MSI Level-2A from the Copernicus Open Access Hub.
+- **Study area:** Pattoki Forest Nursery (31°01′ N, 73°50′ E).
+- **Classification:** Random Forest trained on the blue, green, red and NIR bands to classify pixels as *nursery*, *bare soil* or *other vegetation*; training and validation points collected in QGIS.
+- **Indices:** NDVI (vegetation density) and NDWI (moisture).
+- **Software:** R (`raster`, `sf`, `randomForest`, `ggplot2`) and QGIS.
 
-## 🛠️ Methodology & Tech Stack
-* **Data Source:** Sentinel-2 MSI (Level-2A), obtained via Copernicus Open Access Hub.
-* **Study Area:** Pattoki Forest Nursery ($31^{\circ}1'N, 73^{\circ}50'E$).
-* **Tools:**
-    * **R:** `raster`, `sf`, `randomForest`, `ggplot2` for image processing and classification.
-    * **QGIS:** Used for ground-truthing and validation sample collection.
-* **Algorithm:**
-    * **Random Forest Classifier:** Trained on spectral bands (Blue, Green, Red, NIR) to classify pixels into *Nursery*, *Bare Soil*, and *Vegetation* classes.
-    * **Indices:** NDVI for vegetation density and NDWI for moisture content.
+## Outputs (`maps/`)
+- [study_area.png](maps/study_area.png): location of the study site
+- [Nursery_Classification_Map.pdf](maps/Nursery_Classification_Map.pdf): supervised classification map of the nursery and surroundings
+- [Phenology_NDVI_TimeSeries.tif](maps/Phenology_NDVI_TimeSeries.tif): NDVI time series used for phenology
+- [Land_Cover_Statistics.pdf](maps/Land_Cover_Statistics.pdf): area per land-cover class from the Random Forest model
 
-## 📊 Visualizations & Maps
-High-resolution outputs from the remote sensing analysis are available in the `maps/` directory:
+## Repository structure
+```
+scripts/nursery_mapping.R   full processing and classification workflow
+maps/                       output maps, statistics and study-area figure
+```
 
-* **[Study_Area_Location.png](maps/study_area.png):** Geographical overview of the study site (Pattoki Forest Nursery).
-* **[Nursery_Classification_Map.pdf](maps/Nursery_Classification_Map.pdf):** Final supervised classification map delineating the boundaries of the nursery against surrounding agricultural land.
-* **[Phenology_NDVI_TimeSeries.tif](maps/Phenology_NDVI_TimeSeries.tif):** Temporal analysis of NDVI signatures, identifying peak growth periods during the Monsoon and Spring seasons.
-* **[Land_Cover_Statistics.pdf](maps/Land_Cover_Statistics.pdf):** Quantitative breakdown of land cover classes (Nursery vs. Vegetation vs. Soil) derived from the Random Forest model.
+## Usage
+A manuscript based on this work has been submitted for publication. The code may be used for learning and review; please contact the author before reusing the maps or ground-truth data.
 
-## 📂 Repository Structure
-## ⚠️ Usage Policy
-**Status:** Unpublished Research.
-* **Code:** Available for educational review.
-* **Data/Maps:** The specific classification maps and ground-truth datasets are proprietary and may not be used without permission.
-
----
-### 📬 Contact
-**Talha** Final Year BS Biological Sciences | UVAS, Lahore  
-📧 [Ta357026@gmail.com]
+## Contact
+Talha · ta357026@gmail.com
